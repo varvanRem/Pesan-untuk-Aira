@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan untuk Aisyah</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Poppins",sans-serif;
+  background:linear-gradient(180deg,#f5faff,#ffffff);
+  color:#0b132b;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background 1s;
+}
+section{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  max-width:700px;
+  padding:50px 30px;
+  background:rgba(255,255,255,0.9);
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.1);
+  animation:fade 0.8s ease;
+}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:26px;margin-bottom:15px;}
+p{font-size:18px;line-height:1.8;margin-bottom:25px;white-space:pre-line;}
+button{
+  padding:10px 24px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#3b82f6,#06b6d4);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+button:hover{transform:scale(1.05)}
+.visible{display:flex}
+
+/* animasi halus di awal */
+.fade-in{
+  animation:fadein 1.5s ease-in-out;
+}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body class="fade-in">
+
+<!-- Musik Latar -->
+<audio id="bgm" autoplay loop hidden>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/09/audio_2b143edb38.mp3?filename=calm-piano-ambient-110874.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Halaman 1 -->
+<section id="page1" class="visible">
+  <h1>Halo Aisyah 🌸</h1>
+  <p>Ada pesan untuk kamu,  
+  from: <strong>v.</strong></p>
+  <button onclick="playMusic(); nextPage(2)">Mohon di klik</button>
+</section>
+
+<!-- Halaman 2–10 -->
+<section id="page2">
+  <p>Hai Aisyah,  
+  Aku hanya ingin mengucapkan terimakasih yang sangat dalam kepada mu, karena kamu telah membawaku dimana waktu itu aku tidak punya siapa saiapa. Dan aku juga sangat sangat mengucapkan terimakasih telah memberikan makna yang sangat indah di dalam hidupku.</p>
+  <button onclick="nextPage(3)">Lanjut ➜</button>
+</section>
+
+<section id="page3">
+  <p>Aku sering teringat caramu tertawa di tengah hal kecil. Ada ketulusan di sana, yang entah bagaimana, masih terasa sampai sekarang. Aku belajar bahwa beberapa kenangan tidak diciptakan untuk dilupakan, tapi untuk dikenang dengan senyum — bukan dengan air mata.</p>
+  <button onclick="nextPage(4)">Lanjut ➜</button>
+</section>
+
+<section id="page4">
+  <p>Waktu itu tidak terasa yah?😄. Sekarang kita udah sampai di titik ini dengan waktu yang sangat lama dan juga penuh luka buat kamu dari aku, semoga aku berharap ada sisah sisah kenangan yang sudah kita lalui bersama walaupun banyak luka nya untuk mu.</p>
+  <button onclick="nextPage(5)">Lanjut ➜</button>
+</section>
+
+<section id="page5">
+  <p>Aku ingin kamu tahu, tidak ada rasa marah yang tersisa. Tidak ada dendam, hanya sisa-sisa rindu yang mulai terasa. Aku tidak ingin menghapus kisah kita, karena di sanalah aku mengenal arti kesabaran, ketulusan, dan melepaskan dengan hati yang baik.</p>
+  <button onclick="nextPage(6)">Lanjut ➜</button>
+</section>
+
+<section id="page6">
+  <p>Kadang, aku membayangkan kamu berjalan di tempat baru, tersenyum pada seseorang yang membuatmu nyaman. Dan entah mengapa, bayangan itu menenangkan. Karena akhirnya, kamu bahagia — dan itu cukup bagiku.</p>
+  <button onclick="nextPage(7)">Lanjut ➜</button>
+</section>
+
+<section id="page7">
+  <p>Terima kasih sudah pernah memperlakukan aku dengan baik. Terima kasih sudah membuatku merasa cukup. Terima kasih sudah hadir di masa yang tepat — masa di mana aku butuh belajar arti mencintai tanpa ada nya luka.</p>
+  <button onclick="nextPage(8)">Lanjut ➜</button>
+</section>
+
+<section id="page8">
+  <p>Jika waktu bisa diulang, aku hanya meminta satu yaitu aku bisa mencintai mu dengan serius. Karena bahkan dengan semua luka yang pernah kamu terima dari aku. Aku ingin memperbaiki nya jika waktu bisa di ulang yah walau kamu sering kali memberinya itu tidak cukup untuk memperbaiki apa yang sudah aku lakukan untuk mu..</p>
+  <button onclick="nextPage(9)">Lanjut ➜</button>
+</section>
+
+<section id="page9">
+  <p>Sekarang aku belajar untuk tidak lagi menunggu. Aku belajar bahwa mencintai seseorang juga berarti memberi ruang untuk pergi — agar kamu bisa menemukan dunia yang lebih indah, tanpa aku harus ikut di dalamnya.</p>
+  <button onclick="nextPage(10)">Lanjut ➜</button>
+</section>
+
+<section id="page10">
+  <p>Dan jika suatu hari nanti, kita bertemu lagi entah di mana, aku harap kita bisa tersenyum tanpa beban.  
+  Karena aku sudah memaafkan semuanya, termasuk diriku sendiri.  
+  Terima kasih, Aisyah — untuk segalanya.  
+  Dari: v.</p>
+  <button onclick="backToStart()">Ulang dari awal 🔁</button>
+</section>
+
+<script>
+let current = 1;
+function nextPage(num){
+  document.getElementById("page"+current).classList.remove("visible");
+  document.getElementById("page"+num).classList.add("visible");
+  current = num;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToStart(){
+  document.getElementById("page"+current).classList.remove("visible");
+  document.getElementById("page1").classList.add("visible");
+  current = 1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function playMusic(){
+  const bgm = document.getElementById('bgm');
+  bgm.volume = 0.4;
+  bgm.play().catch(()=>{});
+}
+</script>
+</body>
+</html>
